@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reforma Planejada por Cômodo</title>
+<meta name="theme-color" content="#1e40af">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+  /* As cores da oferta. Troque só estas linhas pra página ficar com a cara do nicho. */
+  :root {
+    --marca: #2563eb; --marca-escura: #1e40af; --marca-clara: #e8f0fe;
+    --tinta: #1f1a17; --suave: #6b625c; --linha: #ece5df; --fundo: #ffffff; --papel: #f5f7fb;
+    --ok: #15803d;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; overflow-x:clip; }
+  body { width:100%; overflow-x:clip; background: var(--papel); color: var(--tinta); font: 500 16px/1.5 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .pagina { width:100%; max-width:480px; margin: 0 auto; background: var(--fundo); overflow: hidden; }
+  section { padding: 34px 20px; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 { font-size: 30px; font-weight: 900; }
+  h2 { font-size: 24px; font-weight: 900; text-align: center; }
+  h3 { font-size: 17px; font-weight: 800; }
+  em { font-style: normal; color: var(--marca); }
+  p { color: var(--suave); }
+  ul { list-style: none; padding: 0; }
+  .faixa { padding: 9px 16px; background: var(--tinta); color: #fff; font-size: 13px; font-weight: 800; text-align: center; }
+  .beneficios-topo { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin: 18px 0 18px; }
+  .beneficio-mini { display:grid; justify-items:center; align-content:center; gap:5px; min-height:70px; padding:9px 5px; border:1px solid #d9e3f5; border-radius:12px; background:#fff; color:var(--marca-escura); font-size:11px; line-height:1.15; font-weight:900; }
+  .beneficio-mini svg { width:22px; height:22px; fill:none; stroke:var(--marca); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .trust-inline { display:flex; justify-content:center; flex-wrap:wrap; gap:7px 12px; margin-top:12px; font-size:12px; }
+  .trust-inline span { display:inline-flex; align-items:center; gap:4px; }
+  .trust-inline svg { width:16px; height:16px; fill:none; stroke:var(--marca); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .trust-plano { display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:8px 10px; margin-top:16px; color:#e7efff; font-size:11px; line-height:1.2; font-weight:800; }
+  .trust-plano span { display:inline-flex; align-items:center; gap:4px; }
+  .trust-plano svg { width:16px; height:16px; flex:none; fill:none; stroke:#ffda73; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .hero-mockup { display:block; width:calc(100% + 24px); max-width:none; height:auto; margin:0 0 18px -12px; object-fit:contain; object-position:center; border-radius:0; background:transparent; box-shadow:none; }
+  .botao {
+    display: block; width: 100%; padding: 17px 18px; border-radius: 14px; background: var(--ok); color: #fff;
+    font: inherit; font-size: 18px; font-weight: 900; text-align: center; text-decoration: none;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14);
+    animation: pulsar-cta 1.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+  .botao:hover, .botao:focus-visible { animation-play-state: paused; }
+  @keyframes pulsar-cta {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.035); filter: brightness(1.08); }
+  }
+  @media (prefers-reduced-motion: reduce) { .botao { animation: none; } }
+  .abaixo { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; color: var(--suave); }
+  .img { display: block; width: 100%; max-width:100%; height: auto; border-radius: 16px; }
+  .img-vazia {
+    display: grid; place-items: center; min-height: 190px; padding: 16px; border: 2px dashed var(--linha); border-radius: 16px;
+    background: var(--papel); color: var(--suave); font-size: 13px; font-weight: 700; text-align: center;
+  }
+
+  /* 1. promessa */
+  .topo { padding-top: 26px; background: linear-gradient(180deg, var(--marca-clara), var(--fundo) 62%); text-align: center; }
+  .selo-produto { display: inline-block; max-width: 100%; line-height: 1.35; margin-bottom: 14px; padding: 6px 14px; border-radius: 16px; background: var(--fundo); color: var(--marca-escura); font-size: 13px; font-weight: 800; box-shadow: 0 1px 0 var(--linha); }
+  .topo p { margin: 12px 0 20px; font-size: 17px; }
+  .topo .img, .topo .img-vazia { margin-bottom: 20px; }
+
+  /* 2. em uso */
+  .uso { background: var(--papel); text-align: center; }
+  .uso p { margin: 10px 0 20px; }
+  /* esteira: as imagens passam sozinhas, sem script. Imagem em pé, 360 x 540, em WebP. */
+  .esteira { margin: 0 -20px; overflow: hidden; }
+  .trilho { display: flex; gap: 10px; width: max-content; animation: passar 32s linear infinite; }
+  .trilho > .img, .trilho > .img-vazia { flex: none; width: 135px; height: 240px; min-height: 0; object-fit: cover; object-position: center 18%; border-radius: 14px; }
+  .trilho > .img-vazia { padding: 10px; font-size: 11px; background: var(--fundo); }
+  .trilho > .img.foco-esquerda { object-position: 22% center; }
+  .trilho > .img.foco-direita { object-position: 85% center; }
+  @keyframes passar { to { transform: translateX(calc(-50% - 5px)); } }
+  /* duas esteiras, como nas páginas que mais vendem: a de cima com gente usando, a de baixo com o produto por dentro, cada uma pra um lado */
+  .esteira + .esteira { margin-top: 10px; }
+  .esteira.gente .trilho > .img, .esteira.gente .trilho > .img-vazia { width: 150px; height: 267px; }
+  .esteira.volta .trilho { animation-direction: reverse; animation-duration: 40s; }
+  @media (prefers-reduced-motion: reduce) { .esteira, .depoimentos-janela { overflow-x: auto; } .trilho, .depoimentos-trilho { animation: none; } }
+
+  .cards-etapas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; text-align:left; }
+  .card-etapa { overflow:hidden; border-radius:16px; background:var(--fundo); box-shadow:0 2px 8px rgba(31,26,23,.08); }
+  .card-etapa img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+  .card-etapa figcaption { padding:10px 11px 12px; color:var(--marca-escura); font-size:13px; font-weight:900; line-height:1.25; }
+
+  /* 3. o que vem dentro: os 2 itens principais com imagem grande, lado a lado, e a lista em duas colunas */
+  .destaques { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 14px; }
+  .destaques li { display: grid; gap: 8px; align-content: start; padding: 8px 8px 12px; border-radius: 16px; background: var(--marca-clara); color: var(--marca-escura); font-weight: 800; font-size: 15px; line-height: 1.3; text-align: center; }
+  .destaques .img, .destaques .img-vazia { width: 100%; aspect-ratio: 3 / 4; height: auto; min-height: 0; object-fit: cover; border-radius: 12px; background: var(--fundo); }
+  .destaques .img-vazia { padding: 8px; font-size: 11px; }
+  .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lista li { display:flex; align-items:center; justify-content:center; gap:8px; min-height:62px; padding:11px 12px; border:1px solid var(--linha); border-radius:12px; background:var(--fundo); font-weight:800; font-size:14px; line-height:1.25; text-align:center; box-shadow:0 2px 0 var(--linha); }
+  .lista li::before { content:none; display:none; }
+  .lista li > svg { flex:0 0 22px; width:22px; height:22px; fill:none; stroke:var(--marca); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .lista li span { min-width:0; text-align:center; }
+  .fecho { margin-top: 16px; font-weight: 700; text-align: center; }
+  .carrossel-temas { margin:16px -20px 0; padding:4px 0 12px; overflow:hidden; }
+  .carrossel-temas-trilho { display:flex; gap:10px; width:max-content; animation:temas-automatico 28s linear infinite; }
+  .carrossel-temas li { flex:0 0 190px; min-height:92px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:12px; border:1px solid #d9e3f5; border-radius:14px; background:var(--marca-clara); color:var(--marca-escura); text-align:center; font-size:16px; line-height:1.25; font-weight:900; }
+  .carrossel-temas svg { flex:none; width:25px; height:25px; fill:none; stroke:var(--marca); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  @keyframes temas-automatico { to { transform:translateX(calc(-50% - 5px)); } }
+  @media (prefers-reduced-motion:reduce) { .carrossel-temas, .depoimentos-janela { overflow-x:auto; } .carrossel-temas-trilho, .depoimentos-trilho { animation:none; } }
+
+  /* 5. como funciona */
+  .passos { background: var(--papel); }
+  .passos ol { display: grid; gap: 12px; margin-top: 20px; padding: 0; list-style: none; counter-reset: passo; }
+  .passos li { position: relative; padding: 16px 16px 16px 62px; border-radius: 16px; background: var(--fundo); counter-increment: passo; box-shadow: 0 1px 0 var(--linha); }
+  .passos li::before { content: counter(passo); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--marca); color: #fff; font-weight: 900; }
+  .passos p { margin-top: 2px; font-size: 15px; }
+
+  /* 7. bônus */
+  .bonus { display: grid; gap: 12px; margin-top: 20px; }
+  .bonus li { display: grid; grid-template-columns: 122px 1fr; gap: 14px; align-items: center; padding: 12px; border: 2px solid var(--linha); border-radius: 16px; background:#fff; }
+  .bonus .img, .bonus .img-vazia { width: 122px; height: 122px; min-height: 0; object-fit: cover; border-radius: 12px; background:#111827; }
+  .bonus .img-vazia { padding: 6px; font-size: 10px; }
+  .bonus small { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: var(--marca); color: #fff; font-size: 12px; font-weight: 800; }
+  .bonus p { margin: 4px 0 8px; font-size: 15px; }
+  .bonus b { font-size: 14px; font-weight: 800; color: var(--suave); }
+  .bonus s { color: var(--marca-escura); }
+  .total { margin-top: 16px; padding: 14px; border-radius: 14px; background: var(--marca-clara); color: var(--marca-escura); font-weight: 800; text-align: center; }
+  .total s { color:#d11f2a; text-decoration-color:#d11f2a; text-decoration-thickness:2px; }
+  .total strong { display:block; margin-top:5px; font-size:18px; font-weight:900; }
+
+  /* 8. planos */
+  .planos { background: var(--marca-clara); }
+  .plano { margin-top: 18px; padding: 22px 18px; border: 2px solid var(--linha); border-radius: 20px; background: var(--fundo); text-align: center; }
+  .plano.melhor { position: relative; margin-top: 28px; padding: 25px 20px; border: 3px solid #e8b93f; background: linear-gradient(160deg, #10264b, #173b70 72%, #10264b); color: #fff; box-shadow: 0 14px 34px rgba(16, 38, 75, .24), inset 0 0 0 4px rgba(255, 255, 255, .08); }
+  .plano.melhor h3 { color: #ffe28a; font-size: 34px; letter-spacing: .04em; text-transform: uppercase; }
+  .plano.melhor .fita { margin-top: -42px; padding: 8px 16px; background: #ffda73; color: #14294a; box-shadow: 0 4px 12px rgba(0,0,0,.18); text-transform: uppercase; letter-spacing: .04em; }
+  .plano.melhor li { border-bottom: 1px solid rgba(255,255,255,.16); }
+  .plano.melhor li::before { color: #ffcf46; }
+  .plano.melhor .de { margin-top: 16px; color: #e6eaf2; }
+  .plano.melhor .de s { color:#ff4d4d; text-decoration-color:#ff4d4d; text-decoration-thickness:2px; }
+  .plano.melhor .por { color: #ffda73; font-size: 52px; }
+  .plano.melhor .botao { background: linear-gradient(90deg, #ffe58f, #ffc83d); color: #14294a; box-shadow: 0 6px 0 #bd8720; }
+  .plano.melhor .valor-bonus { margin: 14px 0; padding: 12px; border-radius: 12px; background: #fffaf0; color: #17345f; text-align: left; }
+  .plano.melhor .valor-bonus strong { display:block; margin-bottom:7px; font-size:12px; font-weight:900; text-transform:uppercase; }
+  .plano.melhor .valor-bonus span { display: block; padding: 5px 0; border-bottom: 1px dashed #d9c99e; font-size: 13px; font-weight: 700; }
+  .plano.melhor .valor-bonus span:last-child { border-bottom: 0; }
+  .plano .fita { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--marca); color: #fff; font-size: 12px; font-weight: 800; }
+  .plano ul { margin: 14px 0; text-align: left; }
+  .plano li { position: relative; padding: 7px 0 7px 26px; font-size: 15px; font-weight: 700; }
+  .plano li::before { content: "✓"; position: absolute; left: 4px; color: var(--ok); font-weight: 900; }
+  .de { font-size: 14px; font-weight: 700; color: var(--suave); }
+  .por { margin: 2px 0 14px; font-size: 44px; font-weight: 900; line-height: 1; color: var(--tinta); }
+  .por small { font-size: 18px; font-weight: 800; }
+  .plano.simples .botao { background: var(--fundo); color: var(--tinta); box-shadow: inset 0 0 0 2px var(--linha); animation:none; transform:none; }
+  .plano .de s, .valor-bonus s, .bonus s { color:#d11f2a; text-decoration-color:#d11f2a; text-decoration-thickness:2px; }
+  .depoimentos { background:var(--papel); text-align:center; }
+  .depoimentos p.intro { margin:10px auto 20px; }
+  .depoimentos-janela { margin:22px -20px 0; overflow:hidden; padding:4px 0 12px; }
+  .depoimentos-trilho { display:flex; align-items:stretch; gap:16px; width:max-content; animation:depoimentos-rolando 44s linear infinite; }
+  .depoimento-card { flex:0 0 min(86vw,380px); display:grid; grid-template-columns:64px minmax(0,1fr); grid-template-areas:"avatar pessoa" "stars stars" "quote quote"; align-content:start; gap:12px 14px; min-height:250px; padding:20px; border:1px solid #d7e3f7; border-left:5px solid var(--marca); border-radius:18px; background:#fff; color:var(--tinta); text-align:left; box-shadow:0 10px 28px rgba(30,64,175,.10); }
+  .depoimento-estrelas { grid-area:stars; margin-top:4px; color:#e6b500; font-size:20px; letter-spacing:2px; line-height:1; }
+  .depoimento-card blockquote { grid-area:quote; color:#26344b; font-size:15px; font-style:normal; line-height:1.55; }
+  .depoimento-rodape { display:contents; }
+  .depoimento-avatar { grid-area:avatar; display:grid; width:64px; height:64px; place-items:center; overflow:hidden; border-radius:50%; background:var(--marca-clara); color:var(--marca-escura); font-size:20px; font-weight:900; }
+  .depoimento-avatar img { display:block; width:100%; height:100%; object-fit:cover; }
+  .depoimento-pessoa { grid-area:pessoa; min-width:0; align-self:center; }
+  .depoimento-pessoa strong { display:block; color:#171717; font-size:14px; line-height:1.2; }
+  .depoimento-pessoa small { display:block; margin-top:3px; color:#6b625c; font-size:11px; letter-spacing:.06em; }
+  @keyframes depoimentos-rolando { to { transform:translateX(calc(-50% - 8px)); } }
+
+  .revelar-ao-rolar { opacity:0; transform:translateY(24px); transition:opacity .58s ease, transform .58s cubic-bezier(.2,.7,.2,1); transition-delay:var(--reveal-delay,0ms); }
+  .revelar-ao-rolar.revelado { opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion:reduce) { .revelar-ao-rolar { opacity:1; transform:none; transition:none; } }
+
+  /* 8b. Oferta especial aberta pelo plano Básico */
+  .oferta-especial { display: none; position: fixed; inset: 0; z-index: 50; padding: 18px; background: rgba(20, 25, 36, .76); align-items: center; justify-content: center; overflow-y:auto; }
+  .oferta-especial:target { display: flex; }
+  .oferta-caixa { position:relative; width:100%; max-width:440px; margin:auto; padding:24px 22px 22px; border:2px solid var(--marca); border-radius:22px; background:#fff; color:var(--tinta); text-align:center; box-shadow:0 16px 44px rgba(16,38,75,.24); }
+  .oferta-fechar { position:absolute; top:10px; right:12px; display:grid; width:34px; height:34px; place-items:center; border:0; border-radius:8px; color:var(--marca-escura); font-size:26px; line-height:1; text-decoration:none; }
+  .oferta-temporizador { display:inline-flex; align-items:center; gap:9px; margin-bottom:12px; padding:10px 14px; border-radius:9px; background:var(--marca-escura); color:#fff; font-size:15px; font-weight:900; }
+  .oferta-temporizador strong { font-size:21px; font-variant-numeric:tabular-nums; }
+  .oferta-caixa h3 { max-width:390px; margin:0 auto 9px; color:#14294a; font-size:clamp(23px,6vw,28px); line-height:1.18; }
+  .oferta-caixa .oferta-resumo { margin:0 auto 12px; color:var(--suave); font-size:14px; }
+  .oferta-caixa .oferta-de { margin:8px 0 0; color:var(--suave); font-size:13px; font-weight:800; }
+  .oferta-caixa .oferta-de s { color:#d11f2a; text-decoration-color:#d11f2a; text-decoration-thickness:2px; }
+  .oferta-caixa .oferta-valor { margin:0 0 8px; color:var(--marca-escura); font-size:48px; font-weight:900; line-height:1; }
+  .oferta-caixa .oferta-valor small { font-size:20px; }
+  .oferta-caixa .oferta-confiança { margin:0 0 13px; color:var(--suave); font-size:13px; }
+  .oferta-incluso { margin:0 0 14px; padding:12px 10px; border-radius:11px; background:var(--marca-clara); color:var(--marca-escura); font-size:14px; font-weight:900; }
+  .oferta-caixa .botao { margin-top:0; padding:15px 12px; border-radius:12px; background:var(--marca); color:#fff; box-shadow:0 4px 0 var(--marca-escura); font-size:16px; animation:none; transform:none; }
+  .oferta-caixa .botao[hidden] { display:none; }
+  .oferta-caixa .oferta-status { min-height:20px; margin:12px 0 0; color:var(--suave); font-size:13px; }
+  .oferta-caixa .nao { display:block; margin-top:10px; color:var(--marca-escura); font-size:13px; font-weight:700; text-decoration:underline; }
+  .oferta-especial.encerrada .oferta-valor, .oferta-especial.encerrada .oferta-de { display:none; }
+  .oferta-especial.encerrada .oferta-incluso { margin-top:12px; }
+
+  /* Oferta única exibida ao detectar intenção de sair da página. */
+  .saida-oferta { display:none; position:fixed; inset:0; z-index:60; align-items:center; justify-content:center; overflow-y:auto; padding:18px; background:rgba(13,24,44,.78); }
+  .saida-oferta.aberta { display:flex; }
+  .saida-caixa { position:relative; width:100%; max-width:620px; margin:auto; padding:26px 22px 22px; border:2px solid var(--marca); border-radius:22px; background:#fff; color:var(--tinta); text-align:center; box-shadow:0 18px 52px rgba(0,0,0,.3); }
+  .saida-fechar { position:absolute; top:10px; right:12px; display:grid; width:34px; height:34px; place-items:center; border:0; border-radius:8px; background:transparent; color:var(--marca-escura); font-size:26px; line-height:1; cursor:pointer; }
+  .saida-timer { display:inline-flex; align-items:center; gap:9px; margin-bottom:12px; padding:9px 14px; border-radius:9px; background:var(--marca-escura); color:#fff; font-size:14px; font-weight:900; }
+  .saida-timer strong { font-size:20px; font-variant-numeric:tabular-nums; }
+  .saida-caixa h2 { max-width:540px; margin:0 auto 8px; color:#14294a; font-size:clamp(24px,6vw,32px); }
+  .saida-sub { margin:0 auto 8px; color:var(--suave); font-size:13px; font-weight:900; letter-spacing:.035em; }
+  .saida-percentual { margin:0 auto 5px; color:var(--marca-escura); font-size:15px; font-weight:900; }
+  .saida-resumo { margin:0 auto 16px; color:var(--suave); font-size:14px; }
+  .saida-planos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; text-align:left; }
+  .saida-plano { padding:16px; border:1px solid #d9e3f5; border-radius:14px; background:#f5f8ff; }
+  .saida-plano h3 { color:var(--marca-escura); font-size:18px; }
+  .saida-plano .saida-percent { display:inline-block; margin:7px 0; padding:3px 8px; border-radius:999px; background:#dce8ff; color:var(--marca-escura); font-size:11px; font-weight:900; }
+  .saida-plano .saida-de { color:var(--suave); font-size:12px; }
+  .saida-plano .saida-de s { color:#d11f2a; text-decoration-color:#d11f2a; text-decoration-thickness:2px; }
+  .saida-plano .saida-por { margin:0 0 12px; color:var(--marca-escura); font-size:30px; font-weight:900; line-height:1.1; }
+  .saida-plano .saida-por small { font-size:15px; }
+  .saida-plano .botao { display:block; width:100%; padding:12px 8px; border:0; border-radius:10px; background:var(--marca); color:#fff; box-shadow:0 4px 0 var(--marca-escura); font-size:14px; animation:none; transform:none; cursor:pointer; }
+  .saida-plano .botao[hidden] { display:none; }
+  .saida-status { min-height:20px; margin:13px auto 0; color:var(--suave); font-size:13px; }
+  .saida-continuar { margin-top:8px; padding:7px 10px; border:0; background:transparent; color:var(--marca-escura); font:inherit; font-size:13px; font-weight:800; text-decoration:underline; cursor:pointer; }
+  @media (max-width:520px) { .saida-planos { grid-template-columns:1fr; } .saida-plano { padding:14px; } .saida-caixa { padding:24px 17px 18px; } }
+
+  /* 9. garantia */
+  .rafael { background:var(--marca-clara); }
+  .rafael-card { display:grid; grid-template-columns:42% minmax(0,1fr); align-items:stretch; margin-top:18px; overflow:hidden; border-radius:20px; background:var(--fundo); box-shadow:0 4px 18px rgba(31,26,23,.08); }
+  .rafael-card img { display:block; width:100%; height:100%; min-height:390px; margin:0; aspect-ratio:auto; border-radius:0; object-fit:cover; object-position:82% 38%; }
+  .rafael-copy { padding:20px 16px; }
+  @media (max-width: 400px) { .rafael-card { display:block; } .rafael-card img { width:min(100%, 280px); height:280px; min-height:0; margin:14px auto 0; aspect-ratio:1/1; border-radius:16px; } .rafael-copy { padding:20px; } }
+  .rafael-identidade { display:inline-block; margin-bottom:10px; padding:5px 11px; border-radius:999px; background:var(--marca); color:#fff; font-size:12px; font-weight:900; }
+  .rafael-copy h3 { margin-bottom:10px; font-size:22px; }
+  .rafael-copy p + p { margin-top:10px; }
+  .rafael-nota { margin-top:14px; padding:12px; border-radius:12px; background:var(--papel); font-size:13px; }
+
+  .garantia { text-align: center; }
+  .selo-garantia { display: block; width: 136px; height: 136px; margin: 0 auto 14px; }
+  .garantia p { margin-top: 10px; }
+
+  /* 10. dúvidas */
+  .duvidas { background: var(--papel); }
+  .duvidas details { margin-top: 10px; border-radius: 14px; background: var(--fundo); box-shadow: 0 1px 0 var(--linha); }
+  .duvidas details:first-of-type { margin-top: 20px; }
+  .duvidas summary { position: relative; padding: 16px 44px 16px 16px; font-weight: 800; cursor: pointer; list-style: none; }
+  .duvidas summary::-webkit-details-marker { display: none; }
+  .duvidas summary::after { content: "+"; position: absolute; right: 16px; top: 12px; font-size: 22px; font-weight: 800; color: var(--marca); }
+  .duvidas details[open] summary::after { content: "−"; }
+  .duvidas details p { padding: 0 16px 16px; font-size: 15px; }
+
+  /* 11. fechamento */
+  .fim { text-align: center; }
+  .fim p { margin: 10px 0 20px; }
+  footer { padding: 22px 20px 30px; font-size: 12px; text-align: center; color: var(--suave); }
+
+  /* Tablets e desktops: ampliar a página e distribuir o conteúdo em colunas. */
+  @media (min-width: 700px) {
+    .pagina { width:100%; max-width:1320px; box-shadow:0 0 40px rgba(31,26,23,.06); }
+    section { padding:52px clamp(32px,5.2vw,76px); }
+    .faixa { padding:12px 24px; font-size:15px; }
+    .topo { display:block; padding-top:52px; padding-bottom:52px; text-align:center; }
+    .selo-produto { grid-area:selo; justify-self:start; margin-bottom:4px; font-size:14px; }
+    .topo h1 { grid-area:titulo; max-width:620px; font-size:clamp(34px,4vw,50px); }
+    .topo > p { grid-area:descricao; max-width:560px; margin:12px 0 8px; font-size:18px; }
+    .topo .hero-mockup { width:min(100%,760px); max-width:100%; margin:0 auto 18px; }
+    .topo .beneficios-topo { width:min(100%,760px); margin:14px auto 18px; gap:10px; }
+    .topo .beneficio-mini { min-height:82px; font-size:12px; }
+    .topo > .botao { width:min(100%,520px); margin-left:auto; margin-right:auto; }
+    h2 { font-size:clamp(28px,3vw,36px); }
+    .uso p { margin:12px auto 24px; font-size:17px; }
+    .esteira, .carrossel-temas { margin-left:calc(clamp(32px,5.2vw,76px) * -1); margin-right:calc(clamp(32px,5.2vw,76px) * -1); }
+    .trilho > .img, .trilho > .img-vazia { width:180px; height:320px; }
+    .esteira.gente .trilho > .img, .esteira.gente .trilho > .img-vazia { width:200px; height:356px; }
+    .esteira + .esteira { margin-top:14px; }
+    .trilho { animation-duration:40s; }
+    .esteira.volta .trilho { animation-duration:48s; }
+    .destaques { max-width:900px; gap:20px; margin:28px auto 18px; }
+    .destaques li { padding:12px 12px 16px; font-size:17px; }
+    .destaques .img, .destaques .img-vazia { aspect-ratio:4/3; object-position:center 8%; }
+    .lista { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .lista li { min-height:78px; padding:14px; font-size:16px; }
+    .carrossel-temas { margin-top:22px; padding-top:8px; }
+    .carrossel-temas-trilho { gap:14px; }
+    .carrossel-temas li { flex-basis:220px; min-height:112px; font-size:17px; }
+    .passos ol { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .passos li { min-height:150px; padding:62px 18px 18px; }
+    .passos li::before { top:16px; }
+    .bonus { grid-template-columns:1fr; gap:16px; max-width:850px; margin-left:auto; margin-right:auto; }
+    .bonus li { grid-template-columns:130px minmax(0,1fr); gap:14px; padding:16px; }
+    .bonus .img, .bonus .img-vazia { width:130px; height:150px; }
+    .total { max-width:900px; margin:20px auto 0; padding:18px; }
+    .depoimentos-janela { margin:24px calc(clamp(32px,5.2vw,76px) * -1) 0; }
+    .depoimentos-trilho { gap:20px; animation-duration:52s; }
+    .depoimento-card { grid-template-columns:76px minmax(0,1fr); gap:14px 16px; flex-basis:clamp(300px,36vw,400px); min-height:270px; padding:24px; }
+    .depoimento-avatar { width:76px; height:76px; }
+    .depoimento-card blockquote { font-size:16px; }
+    .planos { display:block; }
+    .planos .plano, .planos .plano.melhor { max-width:760px; margin:36px auto 0; }
+    .planos .plano.melhor { padding:28px 24px; }
+    .plano.melhor h3 { font-size:clamp(32px,3.5vw,42px); }
+    .plano.melhor .valor-bonus { padding:16px; }
+    .plano.melhor .valor-bonus strong { font-size:13px; }
+    .plano.melhor .valor-bonus span { font-size:14px; }
+    .trust-plano { font-size:12px; gap:10px 14px; }
+    .rafael-card { max-width:1040px; grid-template-columns:minmax(300px,40%) minmax(0,1fr); margin:24px auto 0; }
+    .rafael-card img { min-height:470px; }
+    .rafael-copy { align-self:center; padding:clamp(26px,4vw,52px); }
+    .rafael-copy h3 { font-size:28px; }
+    .rafael-copy p { font-size:17px; }
+    .garantia p { max-width:680px; margin:12px auto 0; font-size:17px; }
+    .duvidas details { max-width:900px; margin-left:auto; margin-right:auto; }
+    .fim > .botao { max-width:520px; margin-left:auto; margin-right:auto; }
+    footer { padding:28px 32px 36px; font-size:14px; }
+  }
+  @media (min-width:481px) and (max-width:699px) {
+    .pagina { max-width:none; }
+  }
+  @media (min-width: 850px) {
+    .topo {
+      display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+      grid-template-areas:"selo imagem" "titulo imagem" "descricao imagem" "beneficios imagem" "cta imagem";
+      column-gap:clamp(24px,4vw,58px); align-content:center; align-items:center;
+      padding-top:64px; padding-bottom:64px; text-align:left;
+    }
+    .topo .hero-mockup { grid-area:imagem; align-self:center; justify-self:center; width:112%; max-width:700px; margin:0 0 0 -6%; }
+    .topo .beneficios-topo { grid-area:beneficios; width:100%; margin:14px 0 18px; }
+    .topo > .botao { grid-area:cta; margin-left:0; margin-right:0; }
+    .selo-produto { justify-self:start; }
+  }
+  @media (min-width: 900px) {
+    .bonus { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .planos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; column-gap:24px; }
+    .planos > h2 { grid-column:1/-1; }
+    .planos .plano, .planos .plano.melhor { height:calc(100% - 28px); max-width:none; margin-top:36px; }
+  }
+  @media (min-width: 1100px) {
+    .bonus { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .bonus li { display:flex; flex-direction:column; align-items:stretch; gap:14px; }
+    .bonus .img, .bonus .img-vazia { width:100%; height:auto; aspect-ratio:1/1; }
+    .bonus li > div { flex:1; }
+    .bonus p { min-height:48px; }
+    .planos { padding-left:clamp(76px,9vw,130px); padding-right:clamp(76px,9vw,130px); column-gap:34px; }
+    .topo { min-height:650px; }
+    .trilho > .img, .trilho > .img-vazia { width:215px; height:382px; }
+    .esteira.gente .trilho > .img, .esteira.gente .trilho > .img-vazia { width:230px; height:409px; }
+    .trilho { animation-duration:46s; }
+    .esteira.volta .trilho { animation-duration:54s; }
+    .carrossel-temas-trilho { animation-duration:36s; }
+    .carrossel-temas li { flex-basis:250px; min-height:124px; }
+    .depoimentos-trilho { animation-duration:60s; }
+    .depoimento-card { flex-basis:380px; }
+  }
+</style>
+<script src="https://api.cakto.com.br/api/product/checkout/tracker.js" async></script>
+</head>
+<body>
+<div class="pagina">
+  <div class="faixa">De <s>R$ 297,00</s> por apenas R$ 39,90</div>
+
+  <!-- 1. promessa -->
+  <section class="topo">
+    <span class="selo-produto">Planeja e reforma gastando pouco com +450 videoaulas</span>
+    <h1>+450 videoaulas de reforma organizadas <em>por cômodo e etapa</em></h1>
+    <p>Saiba por onde começar e qual serviço fazer em seguida de forma prática e econômica.</p>
+    <img class="hero-mockup" src="assets/mockup-area-membros.webp" srcset="assets/mockup-area-membros-768.webp 768w, assets/mockup-area-membros-1024.webp 1024w, assets/mockup-area-membros.webp 1536w" sizes="(min-width: 850px) 45vw, (min-width: 700px) 90vw, 95vw" alt="Mockup iluminado com três celulares mostrando a área de membros e aulas de reforma organizadas por cômodo" width="1536" height="1024" fetchpriority="high">
+    <div class="beneficios-topo" aria-label="Benefícios da oferta">
+      <div class="beneficio-mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg><span>ACESSO IMEDIATO</span></div>
+      <div class="beneficio-mini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>GARANTIA 30 DIAS</span></div>
+      <div class="beneficio-mini"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg><span>PAGAMENTO ÚNICO</span></div>
+    </div>
+    <a class="botao" href="#planos">Escolher meu plano</a>
+  </section>
+
+  <!-- 2. carrossel automático em duas faixas; cada imagem aparece em apenas uma faixa -->
+  <section class="uso">
+    <h2>Um cômodo por vez <em>em etapas</em></h2>
+    <p>Veja como planejar, comparar materiais e organizar cada etapa da reforma.</p>
+    <div class="esteira gente" aria-label="Imagens de planejamento e apresentação">
+      <div class="trilho">
+        <img class="img foco-esquerda" src="assets/planejamento-aula.webp" alt="Rafael planejando a reforma com planta e amostras" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-frontal.webp" alt="Rafael apresentando a reforma de frente" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-aula.webp" alt="Rafael em enquadramento de aula" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-medidas.webp" alt="Rafael conferindo medidas de bancada" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-planejamento.webp" alt="Rafael organizando o planejamento de um cômodo" loading="lazy" decoding="async">
+        <img class="img foco-esquerda" src="assets/planejamento-cliente.webp" alt="Mulher medindo uma peça de piso e escolhendo materiais para a reforma" loading="lazy" decoding="async">
+        <img class="img foco-esquerda" src="assets/planejamento-aula.webp" alt="Rafael planejando a reforma com planta e amostras" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-frontal.webp" alt="Rafael apresentando a reforma de frente" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-aula.webp" alt="Rafael em enquadramento de aula" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-medidas.webp" alt="Rafael conferindo medidas de bancada" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-planejamento.webp" alt="Rafael organizando o planejamento de um cômodo" loading="lazy" decoding="async">
+        <img class="img foco-esquerda" src="assets/planejamento-cliente.webp" alt="Mulher medindo uma peça de piso e escolhendo materiais para a reforma" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="esteira volta" aria-label="Imagens de reforma e organização">
+      <div class="trilho">
+        <img class="img" src="assets/preparo-pintura.webp" alt="Mulher aplicando fita crepe no rodapé antes de pintar a parede" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-organizacao.webp" alt="Rafael organizando ferramentas e materiais" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-revestimento.webp" alt="Rafael mostrando uma amostra de revestimento" loading="lazy" decoding="async">
+        <img class="img" src="assets/preparo-pintura.webp" alt="Mulher aplicando fita crepe no rodapé antes de pintar a parede" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-organizacao.webp" alt="Rafael organizando ferramentas e materiais" loading="lazy" decoding="async">
+        <img class="img" src="assets/rafael-revestimento.webp" alt="Rafael mostrando uma amostra de revestimento" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. o que vem dentro: os 2 itens principais com a imagem deles (uma página de verdade, grande) -->
+  <section>
+    <h2>O que você vai encontrar <em>nas videoaulas</em></h2>
+    <ul class="destaques">
+      <li><img class="img" src="assets/rafael-planejamento.webp" alt="Rafael organizando o planejamento de um cômodo no caderno" loading="lazy" decoding="async"><span>Planejamento da reforma</span></li>
+      <li><img class="img" src="assets/rafael-revestimento.webp" alt="Rafael mostrando uma amostra de revestimento" loading="lazy" decoding="async"><span>Pisos, paredes e pintura</span></li>
+    </ul>
+    <ul class="lista">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h4M7 17h8"/></svg><span>50 aulas de planejamento</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v5H4zM7 9v3h10V9M12 12v8"/></svg><span>70 paredes, reboco e pintura</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>70 aulas de pisos e rejunte</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18v8H3zM2 11h20M7 11V8h10v3M10 8V6h4v2"/></svg><span>65 aulas de cozinha</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M7 12V8a5 5 0 0 1 10 0v1M7 16v1M12 16v2M17 16v1"/></svg><span>65 aulas de banheiro</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3zM16 4h3v4"/></svg><span>60 sala/quartos + 70 áreas</span></li>
+    </ul>
+    <div class="carrossel-temas" role="region" aria-label="Mais temas incluídos nas videoaulas">
+      <ul class="carrossel-temas-trilho">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Contrapiso</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 8-8 5 5-8 8H3zM11 9l3-3 5 5-3 3M16 14l3 3"/></svg><span>Reboco</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><circle cx="12" cy="14" r="4"/><circle cx="7" cy="5.5" r=".5"/></svg><span>Área de serviço</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/><path d="M7 11h.01M17 11h.01"/></svg><span>Fachada</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="6" r="3"/><path d="M17 1v2M22 6h-2M17 9c-4 0-7 2-8 6-1 3 1 6 4 7 0-4 2-6 5-8M7 15c-2 1-3 3-3 6"/></svg><span>Áreas externas</span></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Contrapiso</span></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 17 8-8 5 5-8 8H3zM11 9l3-3 5 5-3 3M16 14l3 3"/></svg><span>Reboco</span></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><circle cx="12" cy="14" r="4"/><circle cx="7" cy="5.5" r=".5"/></svg><span>Área de serviço</span></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/><path d="M7 11h.01M17 11h.01"/></svg><span>Fachada</span></li>
+        <li aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="17" cy="6" r="3"/><path d="M17 1v2M22 6h-2M17 9c-4 0-7 2-8 6-1 3 1 6 4 7 0-4 2-6 5-8M7 15c-2 1-3 3-3 6"/></svg><span>Áreas externas</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. como funciona -->
+  <section class="passos">
+    <h2>Como funciona</h2>
+    <ol>
+      <li><h3>Escolha o cômodo</h3><p>Veja as aulas ligadas ao ambiente da sua casa.</p></li>
+      <li><h3>Planeje a sequência</h3><p>Consulte as etapas e organize o que quer fazer.</p></li>
+      <li><h3>Siga as videoaulas</h3><p>Avance serviço por serviço no ritmo da sua reforma.</p></li>
+    </ol>
+  </section>
+
+  <!-- 7. bônus, cada um com a capa dele (de 3 a 8: copie ou apague um bloco <li> inteiro) -->
+  <section>
+    <h2>Materiais extras para organizar a obra</h2>
+    <ul class="bonus">
+      <li><img class="img" src="assets/mockup-checklists.webp" srcset="assets/mockup-checklists-500.webp 500w, assets/mockup-checklists-800.webp 800w, assets/mockup-checklists.webp 1254w" sizes="(min-width: 1280px) 30vw, (min-width: 850px) 40vw, (min-width: 700px) 130px, 122px" alt="Mockup de caderno digital com checklists de reforma" loading="lazy" decoding="async"><div><small>Bônus 1</small><h3>🎁 30 checklists de reforma por etapa</h3><p>Marque o que já foi planejado e feito em cada etapa.</p><b>Valor: <s>R$ 29,00</s> · incluso</b></div></li>
+      <li><img class="img" src="assets/mockup-orcamento.webp" srcset="assets/mockup-orcamento-500.webp 500w, assets/mockup-orcamento-800.webp 800w, assets/mockup-orcamento.webp 1254w" sizes="(min-width: 1280px) 30vw, (min-width: 850px) 40vw, (min-width: 700px) 130px, 122px" alt="Mockup de planilha digital de orçamento por cômodo" loading="lazy" decoding="async"><div><small>Bônus 2</small><h3>🎁 Planilha de orçamento por cômodo</h3><p>Anote custos previstos para organizar seus materiais.</p><b>Valor: <s>R$ 37,00</s> · incluso</b></div></li>
+      <li><img class="img" src="assets/mockup-ferramentas.webp" srcset="assets/mockup-ferramentas-500.webp 500w, assets/mockup-ferramentas-800.webp 800w, assets/mockup-ferramentas.webp 1254w" sizes="(min-width: 1280px) 30vw, (min-width: 850px) 40vw, (min-width: 700px) 130px, 122px" alt="Mockup de guia digital de ferramentas e materiais" loading="lazy" decoding="async"><div><small>Bônus 3</small><h3>🎁 Guia de ferramentas e materiais</h3><p>Consulte itens úteis por etapa com links de compra.</p><b>Valor: <s>R$ 47,00</s> · incluso</b></div></li>
+    </ul>
+    <p class="total"><span>Os bônus somam <s>R$ 113,00</s>.</span><strong>Hoje eles saem de graça.</strong></p>
+  </section>
+
+  <!-- Depoimentos enviados pelo usuário, em carrossel automático -->
+  <section class="depoimentos" id="depoimentos">
+    <h2>Depoimentos de alunos</h2>
+    <p class="intro">Relatos de quem já colocou as aulas em prática.</p>
+    <div class="depoimentos-janela" role="region" aria-label="Carrossel de depoimentos de alunos">
+      <div class="depoimentos-trilho">
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote>“Reformei o banheiro inteiro sozinho num fim de semana. O pedreiro ia me cobrar 3 mil. Paguei R$ 10 e fiz melhor.”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-carlos.webp" srcset="assets/depoimento-carlos-256.webp 256w, assets/depoimento-carlos.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Carlos M.</strong><small>SÃO PAULO, SP</small></span></div>
+        </article>
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote>“Eu e meu marido fizemos o contrapiso da garagem assistindo às aulas no celular. Ficou perfeito. Nunca imaginei!”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-ana.webp" srcset="assets/depoimento-ana-256.webp 256w, assets/depoimento-ana.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Ana Paula S.</strong><small>BELO HORIZONTE, MG</small></span></div>
+        </article>
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote>“Ia pegar 5 mil pra rebocar a casa toda. Comprei o curso, comprei o material, fiz eu mesmo. Acabamento profissional.”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-roberto.webp" srcset="assets/depoimento-roberto-256.webp 256w, assets/depoimento-roberto.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Roberto L.</strong><small>CURITIBA, PR</small></span></div>
+        </article>
+        <article class="depoimento-card">
+          <div class="depoimento-estrelas" aria-label="5 de 5 estrelas">★★★★★</div>
+          <blockquote>“Sou mulher e tinha medo de mexer com obra. As aulas são tão claras que assentei o piso da cozinha sozinha.”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-fernanda.webp" srcset="assets/depoimento-fernanda-256.webp 256w, assets/depoimento-fernanda.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Fernanda R.</strong><small>RIO DE JANEIRO, RJ</small></span></div>
+        </article>
+        <article class="depoimento-card" aria-hidden="true">
+          <div class="depoimento-estrelas">★★★★★</div><blockquote>“Reformei o banheiro inteiro sozinho num fim de semana. O pedreiro ia me cobrar 3 mil. Paguei R$ 10 e fiz melhor.”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-carlos.webp" srcset="assets/depoimento-carlos-256.webp 256w, assets/depoimento-carlos.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Carlos M.</strong><small>SÃO PAULO, SP</small></span></div>
+        </article>
+        <article class="depoimento-card" aria-hidden="true">
+          <div class="depoimento-estrelas">★★★★★</div><blockquote>“Eu e meu marido fizemos o contrapiso da garagem assistindo às aulas no celular. Ficou perfeito. Nunca imaginei!”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-ana.webp" srcset="assets/depoimento-ana-256.webp 256w, assets/depoimento-ana.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Ana Paula S.</strong><small>BELO HORIZONTE, MG</small></span></div>
+        </article>
+        <article class="depoimento-card" aria-hidden="true">
+          <div class="depoimento-estrelas">★★★★★</div><blockquote>“Ia pegar 5 mil pra rebocar a casa toda. Comprei o curso, comprei o material, fiz eu mesmo. Acabamento profissional.”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-roberto.webp" srcset="assets/depoimento-roberto-256.webp 256w, assets/depoimento-roberto.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Roberto L.</strong><small>CURITIBA, PR</small></span></div>
+        </article>
+        <article class="depoimento-card" aria-hidden="true">
+          <div class="depoimento-estrelas">★★★★★</div><blockquote>“Sou mulher e tinha medo de mexer com obra. As aulas são tão claras que assentei o piso da cozinha sozinha.”</blockquote>
+          <div class="depoimento-rodape"><span class="depoimento-avatar"><img src="assets/depoimento-fernanda.webp" srcset="assets/depoimento-fernanda-256.webp 256w, assets/depoimento-fernanda.webp 1254w" sizes="76px" alt="" loading="lazy" decoding="async"></span><span class="depoimento-pessoa"><strong>Fernanda R.</strong><small>RIO DE JANEIRO, RJ</small></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. planos -->
+  <section class="planos" id="planos">
+    <h2>Escolha o seu plano</h2>
+    <div class="plano melhor" id="plano-premium">
+      <span class="fita">O PLANO MAIS ESCOLHIDO</span>
+      <h3>Premium</h3>
+      <ul>
+        <li>450 videoaulas organizadas por cômodo e etapa</li>
+        <li>Sequência prática para saber por onde começar e o que fazer depois</li>
+        <li>Acesso aos 3 materiais extras para planejar a obra</li>
+      </ul>
+      <div class="valor-bonus"><strong>3 bônus inclusos · valor total de R$ 113,00</strong><span>🎁 30 checklists de reforma por etapa <s>R$ 29,00</s></span><span>🎁 Planilha de orçamento por cômodo <s>R$ 37,00</s></span><span>🎁 Guia de ferramentas e materiais com links <s>R$ 47,00</s></span></div>
+      <p class="de">De <s>R$ 297,00</s> por</p>
+      <p class="por"><small>R$</small> 39,90</p>
+      <a class="botao" href="https://pay.cakto.com.br/ya9ysx9_1559169">Escolher meu plano</a>
+      <div class="trust-plano" aria-label="Acesso digital, pagamento único e garantia de 30 dias">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>Acesso digital</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg>Pagamento único</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Garantia de 30 dias</span>
+      </div>
+    </div>
+    <div class="plano simples" id="plano-basico">
+      <h3>Básico</h3>
+      <ul>
+        <li>250 videoaulas por cômodo e etapa</li>
+        <li>30 checklists de reforma por etapa</li>
+      </ul>
+      <p class="de">De <s>R$ 99,50</s> por</p>
+      <p class="por"><small>R$</small> 19,90</p>
+      <a class="botao" href="#oferta-especial">Quero só o básico</a>
+    </div>
+  </section>
+
+  <!-- 8b. Oferta de cinco minutos aberta pelo botão do plano Básico -->
+  <div class="oferta-especial" id="oferta-especial" role="dialog" aria-modal="true" aria-labelledby="titulo-oferta">
+    <div class="oferta-caixa">
+      <a class="oferta-fechar" href="#planos" aria-label="Fechar oferta">×</a>
+      <div class="oferta-temporizador" aria-live="polite"><span id="rotulo-oferta">Oferta especial</span><strong id="contador-oferta">05:00</strong></div>
+      <h3 id="titulo-oferta">Espere! Leve o Premium pelo preço do Básico</h3>
+      <p class="oferta-resumo">Tenha acesso às 450 videoaulas organizadas por cômodo e etapa, com os 3 bônus para planejar a reforma.</p>
+      <p class="oferta-de">De <s>R$ 39,90</s> por apenas</p>
+      <p class="oferta-valor"><small>R$</small> 19,90</p>
+      <p class="oferta-confiança">Pagamento único · garantia de 30 dias</p>
+      <p class="oferta-incluso">✓ 450 videoaulas + 3 bônus inclusos</p>
+      <a class="botao" id="cta-premium-oferta" href="https://pay.cakto.com.br/38565vr">Quero o Premium por R$ 19,90</a>
+      <p class="oferta-status" id="status-oferta" aria-live="polite">Esta condição fica disponível por 5 minutos após abrir a oferta.</p>
+      <a class="nao" href="https://pay.cakto.com.br/38565vr">Não, quero só o Básico</a>
+    </div>
+  </div>
+
+  <!-- Oferta única com desconto nos dois planos ao detectar saída -->
+  <div class="saida-oferta" id="saida-oferta" role="dialog" aria-modal="true" aria-labelledby="saida-titulo" aria-describedby="saida-sub">
+    <div class="saida-caixa">
+      <button class="saida-fechar" type="button" data-fechar-saida aria-label="Fechar oferta">×</button>
+      <div class="saida-timer" aria-live="polite"><span>Oferta de saída</span><strong id="saida-contador">05:00</strong></div>
+      <h2 id="saida-titulo" tabindex="-1">NÃO ESPERE FICAR MAIS CARO</h2>
+      <p class="saida-sub" id="saida-sub">ESSA PÁGINA SÓ VAI APARECER 1 ÚNICA VEZ</p>
+      <p class="saida-percentual">DESCONTO DE 25% NO PREMIUM E 50% NO BÁSICO</p>
+      <p class="saida-resumo">Economize R$ 10,00 em cada plano. Escolha sua oferta antes que o cronômetro termine.</p>
+      <div class="saida-planos">
+        <article class="saida-plano">
+          <h3>Premium</h3>
+          <span class="saida-percent">25% DE DESCONTO</span>
+          <p class="saida-de">De <s>R$ 39,90</s> por</p>
+          <p class="saida-por"><small>R$</small> 29,90</p>
+          <button class="botao" type="button" data-escolher-plano="premium" data-checkout-url="https://pay.cakto.com.br/a8nzt9g">Quero o Premium por R$ 29,90</button>
+        </article>
+        <article class="saida-plano">
+          <h3>Básico</h3>
+          <span class="saida-percent">50% DE DESCONTO</span>
+          <p class="saida-de">De <s>R$ 19,90</s> por</p>
+          <p class="saida-por"><small>R$</small> 9,90</p>
+          <button class="botao" type="button" data-escolher-plano="basico" data-checkout-url="https://pay.cakto.com.br/ykpvjc8">Quero o Básico por R$ 9,90</button>
+        </article>
+      </div>
+      <p class="saida-status" id="saida-status" aria-live="polite">A oferta expira em 5 minutos e aparece uma única vez.</p>
+      <button class="saida-continuar" type="button" data-fechar-saida>Não, quero sair sem desconto</button>
+    </div>
+  </div>
+
+  <!-- 9. garantia -->
+  <section class="garantia">
+    <img class="selo-garantia" loading="lazy" decoding="async" src="assets/garantia-30.webp" width="360" height="360" alt="Garantia de 30 dias">
+    <h2>Teste por 30 dias</h2>
+    <p>Acesse o conteúdo. Se não quiser continuar, peça o reembolso em até 30 dias, sem perguntas.</p>
+  </section>
+
+  <!-- 11. dúvidas -->
+  <section class="duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>Quantas videoaulas vêm no curso?</summary><p>São mais de 450 videoaulas com temas de diferentes cômodos e etapas.</p></details>
+    <details><summary>As aulas são separadas por cômodo?</summary><p>Sim. O conteúdo está organizado por ambientes e por tipo de serviço.</p></details>
+    <details><summary>Preciso ter experiência?</summary><p>A proposta é explicar os serviços de forma prática, desde o planejamento.</p></details>
+    <details><summary>Posso fazer a reforma toda sozinho?</summary><p>O curso orienta serviços para fazer por conta própria. Algumas obras podem exigir mão de obra especializada.</p></details>
+    <details><summary>O Premium inclui quais bônus?</summary><p>Inclui checklists, planilha de orçamento e guia de ferramentas e materiais.</p></details>
+    <details><summary>Como funciona a garantia?</summary><p>Você pode pedir o reembolso em até 30 dias, sem perguntas.</p></details>
+  </section>
+
+  <!-- 10. quem apresenta -->
+  <section class="rafael" id="rafael">
+    <h2>Conheça o Rafael</h2>
+    <div class="rafael-card">
+      <img src="assets/rafael-apresentador.webp" alt="Rafael medindo um armário de cozinha com uma trena" loading="lazy" decoding="async">
+      <div class="rafael-copy">
+        <span class="rafael-identidade">Criador e apresentador</span>
+        <h3>Oi, eu sou o Rafael.</h3>
+        <p>Criei o Reforma Planejada por Cômodo para ajudar você a organizar a reforma da casa por cômodo e por etapa, com mais clareza sobre por onde começar e o que planejar em seguida.</p>
+        <p>Meu jeito de apresentar é direto e sem complicação: explicar a sequência, pensar no orçamento antes das compras e ajudar você a tomar decisões com mais segurança.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. fechamento -->
+  <section class="fim">
+    <h2>Comece pela etapa certa</h2>
+    <p>Veja as aulas por cômodo e planeje o que vem depois.</p>
+    <a class="botao" href="#planos">Escolher meu plano</a>
+    <div class="abaixo trust-inline" aria-label="Acesso digital, pagamento único e garantia de 30 dias">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M5 15v4h14v-4"/></svg>Acesso digital</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg>Pagamento único</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Garantia de 30 dias</span>
+    </div>
+  </section>
+
+  <footer>Planeja e reforma gastando pouco com +450 videoaulas · Todos os direitos reservados</footer>
+</div>
+<script>
+  (() => {
+    const modal = document.getElementById('oferta-especial');
+    const counter = document.getElementById('contador-oferta');
+    const label = document.getElementById('rotulo-oferta');
+    const status = document.getElementById('status-oferta');
+    const premiumButton = document.getElementById('cta-premium-oferta');
+    const storageKey = 'reforma_premium_upsell_deadline_v2';
+    let inMemoryDeadline = 0;
+    let ticker = null;
+
+    function getDeadline() {
+      try {
+        const saved = Number(localStorage.getItem(storageKey));
+        if (saved > 0) return saved;
+        const deadline = Date.now() + 5 * 60 * 1000;
+        localStorage.setItem(storageKey, String(deadline));
+        return deadline;
+      } catch (_) {
+        if (!inMemoryDeadline) inMemoryDeadline = Date.now() + 5 * 60 * 1000;
+        return inMemoryDeadline;
+      }
+    }
+
+    function updateCountdown() {
+      const remaining = Math.max(0, getDeadline() - Date.now());
+      const seconds = Math.ceil(remaining / 1000);
+      const minutes = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const rest = String(seconds % 60).padStart(2, '0');
+      counter.textContent = `${minutes}:${rest}`;
+      if (remaining <= 0) {
+        modal.classList.add('encerrada');
+        label.textContent = 'Oferta encerrada';
+        status.textContent = 'O prazo desta condição terminou. Você ainda pode escolher um dos planos disponíveis.';
+        premiumButton.hidden = true;
+        if (ticker) window.clearInterval(ticker);
+      }
+    }
+
+    function syncModal() {
+      if (window.location.hash === '#oferta-especial') {
+        modal.classList.remove('encerrada');
+        premiumButton.hidden = false;
+        if (ticker) window.clearInterval(ticker);
+        updateCountdown();
+        if (!modal.classList.contains('encerrada')) ticker = window.setInterval(updateCountdown, 250);
+      } else if (ticker) {
+        window.clearInterval(ticker);
+        ticker = null;
+      }
+    }
+
+    window.addEventListener('hashchange', syncModal);
+    syncModal();
+  })();
+</script>
+<script>
+  (() => {
+    const modal = document.getElementById('saida-oferta');
+    const counter = document.getElementById('saida-contador');
+    const status = document.getElementById('saida-status');
+    const premiumCard = document.getElementById('plano-premium');
+    const basicCard = document.getElementById('plano-basico');
+    const premiumButton = premiumCard.querySelector('.botao');
+    const basicButton = basicCard.querySelector('.botao');
+    const keys = { seen:'reforma_exit_offer_seen_v2', deadline:'reforma_exit_offer_deadline_v2', accepted:'reforma_exit_offer_accepted_v2' };
+    const memory = {};
+    let ticker = null;
+
+    function read(key) {
+      try { return localStorage.getItem(key); }
+      catch (_) { return memory[key] || null; }
+    }
+    function write(key, value) {
+      try { localStorage.setItem(key, value); }
+      catch (_) { memory[key] = value; }
+    }
+    function hasSeen() { return read(keys.seen) === '1'; }
+
+    function applyDiscounts() {
+      premiumCard.querySelector('.de').innerHTML = 'De <s>R$ 39,90</s> por';
+      premiumCard.querySelector('.por').innerHTML = '<small>R$</small> 29,90';
+      premiumButton.textContent = 'Quero o Premium por R$ 29,90';
+      premiumButton.href = 'https://pay.cakto.com.br/a8nzt9g';
+      basicCard.querySelector('.de').innerHTML = 'De <s>R$ 19,90</s> por';
+      basicCard.querySelector('.por').innerHTML = '<small>R$</small> 9,90';
+      basicButton.textContent = 'Quero o Básico por R$ 9,90';
+      basicButton.href = 'https://pay.cakto.com.br/ykpvjc8';
+    }
+
+    function syncBasicButton() {
+      if (read(keys.accepted) === '1') applyDiscounts();
+      else if (hasSeen()) basicButton.href = 'https://pay.cakto.com.br/38565vr';
+    }
+
+    function updateTimer() {
+      const deadline = Number(read(keys.deadline));
+      const remaining = Math.max(0, deadline - Date.now());
+      const seconds = Math.ceil(remaining / 1000);
+      counter.textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+      if (remaining <= 0) {
+        modal.classList.add('encerrada');
+        status.textContent = 'O desconto expirou. Os preços promocionais não estão mais disponíveis.';
+        modal.querySelectorAll('[data-escolher-plano]').forEach(button => { button.hidden = true; });
+        if (ticker) window.clearInterval(ticker);
+        ticker = null;
+      }
+    }
+
+    let backExitPending = false;
+
+    function showOffer({ fromBack = false } = {}) {
+      if (hasSeen() || window.location.hash === '#oferta-especial') return false;
+      backExitPending = fromBack;
+      write(keys.seen, '1');
+      write(keys.deadline, String(Date.now() + 5 * 60 * 1000));
+      syncBasicButton();
+      modal.classList.remove('encerrada');
+      modal.querySelectorAll('[data-escolher-plano]').forEach(button => { button.hidden = false; });
+      modal.classList.add('aberta');
+      updateTimer();
+      if (!modal.classList.contains('encerrada')) ticker = window.setInterval(updateTimer, 250);
+      modal.querySelector('#saida-titulo').focus({ preventScroll:true });
+      return true;
+    }
+
+    function closeOffer(continueExit = true) {
+      modal.classList.remove('aberta');
+      if (ticker) window.clearInterval(ticker);
+      ticker = null;
+      const returnToPreviousPage = backExitPending;
+      backExitPending = false;
+      if (!continueExit) return;
+      if (returnToPreviousPage) window.history.back();
+    }
+
+    modal.querySelectorAll('[data-fechar-saida]').forEach(button => button.addEventListener('click', closeOffer));
+    modal.querySelectorAll('[data-escolher-plano]').forEach(button => button.addEventListener('click', () => {
+      if (Date.now() >= Number(read(keys.deadline))) {
+        updateTimer();
+        return;
+      }
+      write(keys.accepted, '1');
+      applyDiscounts();
+      closeOffer(false);
+      window.location.assign(button.dataset.checkoutUrl);
+    }));
+
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && modal.classList.contains('aberta')) closeOffer();
+    });
+
+    // O botão Voltar abre a oferta uma vez antes de sair da página.
+    try {
+      window.history.pushState({ exitOfferTrap:true }, '', window.location.href);
+      window.addEventListener('popstate', () => {
+        if (!hasSeen()) {
+          window.history.pushState({ exitOfferTrap:true }, '', window.location.href);
+          showOffer({ fromBack:true });
+        }
+      });
+    } catch (_) {}
+
+    syncBasicButton();
+  })();
+</script>
+<script>
+  (() => {
+    const targets = new Set(document.querySelectorAll([
+      '.faixa',
+      '.pagina > section > *',
+      '.esteira .trilho > *',
+      '.destaques li',
+      '.lista li',
+      '.carrossel-temas li',
+      '.passos li',
+      '.bonus li',
+      '.depoimento-card',
+      '.duvidas details',
+      'footer'
+    ].join(',')));
+    let index = 0;
+    targets.forEach(element => {
+      if (element.closest('#saida-oferta, #oferta-especial')) return;
+      element.classList.add('revelar-ao-rolar');
+      element.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 65}ms`);
+      index += 1;
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(element => element.classList.add('revelado'));
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('revelado');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold:0.08, rootMargin:'0px 0px -30px 0px' });
+    targets.forEach(element => {
+      if (element.classList.contains('revelar-ao-rolar')) observer.observe(element);
+    });
+  })();
+</script>
+</body>
+</html>
+
