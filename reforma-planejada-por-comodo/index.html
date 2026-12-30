@@ -727,7 +727,7 @@ src="https://www.facebook.com/tr?id=27732872959744088&ev=PageView&noscript=1"
     let reachedHowItWorks = false;
 
     function updateStickyCta() {
-      if (howItWorks.getBoundingClientRect().top <= window.innerHeight * 0.7) reachedHowItWorks = true;
+      if (howItWorks.getBoundingClientRect().top <= 0) reachedHowItWorks = true;
       const plansRect = plans.getBoundingClientRect();
       const plansVisible = plansRect.top < window.innerHeight && plansRect.bottom > 0;
       bar.hidden = !reachedHowItWorks || plansVisible;
